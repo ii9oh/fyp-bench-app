@@ -1,0 +1,8 @@
+engine_cli: load -m models/gguf/Phi-4-mini-instruct-Q4_K_M.gguf -c 4096 -ngl 99 --jinja --cache-ram 0
+1.04.164.311 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+1.04.182.356 I srv    load_model: loading model 'models/gguf/Phi-4-mini-instruct-Q4_K_M.gguf'
+1.19.467.939 W load_arch_hparams: Phi SWA is currently disabled - results might be suboptimal for some models (see https://github.com/ggml-org/llama.cpp/pull/13676)
+1.39.760.008 I cmn          init: llama threadpool init, n_threads = 4
+1.46.944.878 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'true'
+1.47.185.056 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+1.47.911.537 I srv  fyp_engine_l: model loaded

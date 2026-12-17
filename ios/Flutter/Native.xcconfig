@@ -1,0 +1,16 @@
+// Links the prebuilt engine into Runner (DESIGN.md D7). Included from Debug.xcconfig and
+// Release.xcconfig (the Profile configuration uses Release.xcconfig).
+//
+// ios/Native/libfyp_engine_all.a is produced by native/build_ios.sh (git-ignored). It is an
+// iphoneos arm64 archive, so it is linked for device builds only; simulator builds link without
+// the engine (Dart's fyp_* lookups would then fail at run time).
+//
+// -force_load: nothing in Runner references fyp_*, so without it ld64 would not load the
+//   engine objects; Dart finds them through DynamicLibrary.process().
+// STRIP_STYLE = non-global: the app default ("all") strips global symbols in Release, which
+//   would make the fyp_* lookups fail in Release/IPA builds only.
+// DEAD_CODE_STRIPPING = NO: in an executable, unreferenced globals are not dead-strip roots.
+FYP_NATIVE_LIB = $(PROJECT_DIR)/Native/libfyp_engine_all.a
+OTHER_LDFLAGS[sdk=iphoneos*] = $(inherited) -force_load "$(FYP_NATIVE_LIB)" -lc++ -framework Metal -framework MetalKit -framework Foundation -framework Accelerate
+STRIP_STYLE = non-global
+DEAD_CODE_STRIPPING = NO

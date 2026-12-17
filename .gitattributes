@@ -1,0 +1,11 @@
+# Parity evidence and contract fixtures are stored byte-for-byte (docs/PARITY.md
+# and the contract tests compare them, and quote their SHA-256).
+docs/parity-evidence/**  -text
+test/fixtures/**         -text
+
+*.png  binary
+*.jpg  binary
+*.ttf  binary
+*.otf  binary
+
+docs/parity-evidence/**  linguist-generated=true

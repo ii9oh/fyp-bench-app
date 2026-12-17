@@ -1,0 +1,7 @@
+/* Android version script: export only the fyp_* C API from libfyp_engine.so. */
+{
+  global:
+    fyp_*;
+  local:
+    *;
+};

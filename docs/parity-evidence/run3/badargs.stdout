@@ -1,0 +1,10 @@
+badargs [-c 4096 --jinja --help]: PASS err="argument not allowed in the engine (it exits the process): --help"
+badargs [-c 4096 --jinja --list-devices]: PASS err="argument not allowed in the engine (it exits the process): --list-devices"
+badargs [-c 4096 --jinja --list_devices]: PASS err="argument not allowed in the engine (it exits the process): --list-devices"
+badargs [-c 4096 --jinja --cache_list]: PASS err="argument not allowed in the engine (it exits the process): --cache-list"
+badargs [-c 4096 --jinja --completion_bash]: PASS err="argument not allowed in the engine (it exits the process): --completion-bash"
+badargs [-c 4096 --jinja --chat-template {% if %}]: PASS err="the supplied chat template is not supported"
+badargs [-c 4096 --jinja --chat_template {% if %}]: PASS err="the supplied chat template is not supported"
+badargs [LLAMA_ARG_CHAT_TEMPLATE=bad -c 4096 --jinja]: PASS err="environment variable not allowed in the engine: LLAMA_ARG_CHAT_TEMPLATE (pass --chat-template / --chat-template-file instead)"
+badargs [-c 4096 --jinja --no-such-flag]: PASS err="invalid engine arguments: error: invalid argument: --no-such-flag"
+badargs: PASS (9/9)

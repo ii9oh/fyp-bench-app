@@ -1,0 +1,9 @@
+_fyp_engine_load
+_fyp_engine_chat
+_fyp_engine_apply_template
+_fyp_engine_props
+_fyp_engine_info
+_fyp_sha256_file
+_fyp_engine_cancel
+_fyp_engine_free
+_fyp_string_free

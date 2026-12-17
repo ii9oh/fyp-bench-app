@@ -1,0 +1,6 @@
+engine_cli: load -m /Users/sohaib/Desktop/APU/Semester 2/RMCE/final assignment/fyp-bench/models/spike/Llama-3.2-1B-Instruct-Q4_K_M.gguf -c 4096 -ngl 99 --jinja
+0.00.248.254 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.249.073 I srv    load_model: loading model '/Users/sohaib/Desktop/APU/Semester 2/RMCE/final assignment/fyp-bench/models/spike/Llama-3.2-1B-Instruct-Q4_K_M.gguf'
+0.01.854.544 I cmn          init: llama threadpool init, n_threads = 4
+0.01.954.736 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'true'
+0.01.974.685 I srv  fyp_engine_l: model loaded

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FYP Bench uploads results to the HARNESS receiver (bench/receive.py) on the Mac over plain
+     HTTP on the private LAN, e.g. http://192.168.0.80:8765/upload (DESIGN.md D13). The receiver
+     IP comes from plan.json at run time, and a network security config cannot express IP ranges
+     (10/8, 172.16/12, 192.168/16), so cleartext is permitted app-wide. The app has no other
+     network traffic: no accounts, no backend, no model downloads (DESIGN.md §1 non-goals).
+     dart:io HttpClient does not consult this file; it documents intent and covers any
+     platform-level HTTP stack. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

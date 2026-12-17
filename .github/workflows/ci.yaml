@@ -1,0 +1,25 @@
+# The definition of done (docs/DESIGN.md §9), run on every push: the same
+# tool/dod.sh a session runs locally, so CI and the laptop ask one question.
+# No flavors, no bloc_lint, no spell-check job: those came with the template.
+name: ci
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.4 # matches .flutter-version
+          channel: stable
+      - run: bash tool/dod.sh

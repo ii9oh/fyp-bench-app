@@ -1,0 +1,18 @@
+# docs/DESIGN.md D14 and ADR 0003: English is the template (an English
+# research tool), Arabic carries every key so the RTL discipline stays honest.
+#
+# `flutter gen-l10n` is SDK localisation plumbing, not the model codegen the
+# house style bans. Do not delete this file.
+arb-dir: lib/core/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+output-dir: lib/core/l10n/gen
+nullable-getter: false
+required-resource-attributes: true
+untranslated-messages-file: l10n_untranslated.json
+use-escaping: true
+
+# So the formatter leaves the generated files alone.
+# https://github.com/dart-lang/dart_style/issues/864
+header: "// dart format off\n// coverage:ignore-file"

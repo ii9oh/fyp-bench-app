@@ -1,0 +1,5 @@
+items compared: 30 (only in A: 0, only in B: 0)
+identical text:   30/30 (100.0%)
+identical tokens: 30/30 (100.0%)  (prompt_tokens and output_tokens)
+
+PARITY: 100% IDENTICAL

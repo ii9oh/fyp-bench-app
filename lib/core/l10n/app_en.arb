@@ -1,0 +1,467 @@
+{
+  "@@locale": "en",
+  "appTitle": "FYP Bench",
+  "@appTitle": {
+    "description": "The app name, in the app bar and the task switcher. A product name, kept in Latin script in Arabic."
+  },
+  "benchDeviceTitle": "Device",
+  "@benchDeviceTitle": {
+    "description": "Title of the Device card."
+  },
+  "benchDeviceLabelModel": "Model",
+  "@benchDeviceLabelModel": {
+    "description": "Device card row label: the phone's hardware model."
+  },
+  "benchDeviceLabelOs": "Operating system",
+  "@benchDeviceLabelOs": {
+    "description": "Device card row label: OS name and version."
+  },
+  "benchDeviceValueOs": "{platform, select, android{Android {version}} ios{iOS {version}} other{{version}}}",
+  "@benchDeviceValueOs": {
+    "description": "The OS name and version. platform is android or ios.",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "example": "android"
+      },
+      "version": {
+        "type": "String",
+        "example": "14"
+      }
+    }
+  },
+  "benchDeviceLabelBattery": "Battery",
+  "@benchDeviceLabelBattery": {
+    "description": "Device card row label: battery level and charging state."
+  },
+  "benchDeviceValueBattery": "{percent}% · {state, select, charging{charging} full{full, plugged in} discharging{on battery} other{charging state unknown}}",
+  "@benchDeviceValueBattery": {
+    "description": "Battery level and whether the phone is charging. state is charging, full, discharging or unknown (the platform did not say).",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "87"
+      },
+      "state": {
+        "type": "String",
+        "example": "charging"
+      }
+    }
+  },
+  "benchDeviceLabelThermal": "Thermal state",
+  "@benchDeviceLabelThermal": {
+    "description": "Device card row label: the platform's thermal state."
+  },
+  "benchDeviceValueThermal": "{state, select, nominal{Nominal} fair{Fair} serious{Serious} critical{Critical} other{Unknown}}",
+  "@benchDeviceValueThermal": {
+    "description": "The thermal state, normalised across iOS and Android: nominal, fair, serious or critical.",
+    "placeholders": {
+      "state": {
+        "type": "String",
+        "example": "nominal"
+      }
+    }
+  },
+  "benchDeviceLabelMemory": "Memory in use",
+  "@benchDeviceLabelMemory": {
+    "description": "Device card row label: this app's resident memory now."
+  },
+  "benchDeviceValueMemory": "{megabytes} MB",
+  "@benchDeviceValueMemory": {
+    "description": "Memory in megabytes.",
+    "placeholders": {
+      "megabytes": {
+        "type": "int",
+        "example": "1240"
+      }
+    }
+  },
+  "benchDeviceValueUnavailable": "Not reported on this device",
+  "@benchDeviceValueUnavailable": {
+    "description": "Shown in place of a reading the platform does not provide."
+  },
+  "benchDeviceErrorHeadline": "The device could not be read",
+  "@benchDeviceErrorHeadline": {
+    "description": "Device card error headline: the device info or the latest reading failed."
+  },
+  "benchPlanTitle": "Plan",
+  "@benchPlanTitle": {
+    "description": "Title of the Plan card."
+  },
+  "benchPlanLabelId": "Plan ID",
+  "@benchPlanLabelId": {
+    "description": "Plan card row label: the plan_id from plan.json."
+  },
+  "benchPlanValueJob": "{model} · {variant}",
+  "@benchPlanValueJob": {
+    "description": "One job in the plan: model name and quantisation variant.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "llama-3.2-1b-instruct"
+      },
+      "variant": {
+        "type": "String",
+        "example": "Q4_K_M"
+      }
+    }
+  },
+  "benchPlanValueRequests": "{count, plural, =0{No requests} =1{1 request} other{{count} requests}}",
+  "@benchPlanValueRequests": {
+    "description": "How many requests a job will replay.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "benchPlanValueRequestsUnknown": "Requests not counted",
+  "@benchPlanValueRequestsUnknown": {
+    "description": "Shown instead of a job's request count when its requests file has not been counted."
+  },
+  "benchPlanValueStatus": "{status, select, pending{Pending} running{Running} done{Done} failed{Failed} skipped{Skipped} other{Pending}}",
+  "@benchPlanValueStatus": {
+    "description": "A job's status chip: pending, running, done, failed or skipped.",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "pending"
+      }
+    }
+  },
+  "benchPlanValueModelPresent": "Model file present · {size}",
+  "@benchPlanValueModelPresent": {
+    "description": "The job's GGUF file exists on the phone; size is already formatted (for example 770 MB).",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "770 MB"
+      }
+    }
+  },
+  "benchPlanValueModelMissing": "Model file missing",
+  "@benchPlanValueModelMissing": {
+    "description": "The job's GGUF file is not on the phone."
+  },
+  "benchPlanValueSize": "{megabytes} MB",
+  "@benchPlanValueSize": {
+    "description": "A model file's size in megabytes, passed to benchPlanValueModelPresent.",
+    "placeholders": {
+      "megabytes": {
+        "type": "int",
+        "example": "770"
+      }
+    }
+  },
+  "benchPlanEmptyHeadline": "No plan on this phone",
+  "@benchPlanEmptyHeadline": {
+    "description": "Plan card empty state headline: no plan.json found."
+  },
+  "benchPlanEmptyBody": "Push a plan and its models from the Mac with scripts/app_push.sh, then reload.",
+  "@benchPlanEmptyBody": {
+    "description": "Plan card empty state body: how to get a plan onto the phone."
+  },
+  "benchPlanErrorHeadline": "The plan could not be read",
+  "@benchPlanErrorHeadline": {
+    "description": "Plan card error headline: plan.json or a requests file failed to parse."
+  },
+  "benchPlanActionReload": "Reload plan",
+  "@benchPlanActionReload": {
+    "description": "Button that reads plan.json again."
+  },
+  "benchRunTitle": "Run",
+  "@benchRunTitle": {
+    "description": "Title of the Run card."
+  },
+  "benchRunActionStart": "Start",
+  "@benchRunActionStart": {
+    "description": "Button that starts (or resumes) the run."
+  },
+  "benchRunActionStop": "Stop",
+  "@benchRunActionStop": {
+    "description": "Button that stops the run after a confirmation."
+  },
+  "benchRunErrorHeadline": "The run stopped with an error",
+  "@benchRunErrorHeadline": {
+    "description": "Run card error headline when the whole run fails (engine library, device, or results file)."
+  },
+  "benchRunStopConfirmTitle": "Stop the run?",
+  "@benchRunStopConfirmTitle": {
+    "description": "Title of the stop confirmation dialog."
+  },
+  "benchRunStopConfirmBody": "The item in progress is cancelled and not logged. The next Start resumes this run from that item.",
+  "@benchRunStopConfirmBody": {
+    "description": "Body of the stop confirmation dialog."
+  },
+  "benchRunStopConfirmAction": "Stop run",
+  "@benchRunStopConfirmAction": {
+    "description": "Destructive button in the stop confirmation dialog."
+  },
+  "benchRunStopConfirmCancel": "Keep running",
+  "@benchRunStopConfirmCancel": {
+    "description": "Cancel button in the stop confirmation dialog."
+  },
+  "benchRunLabelTestMode": "Test mode (allow charging)",
+  "@benchRunLabelTestMode": {
+    "description": "Switch that allows a run while the phone is charging."
+  },
+  "benchRunHintTestMode": "Rows are marked charging_override and are not valid for energy.",
+  "@benchRunHintTestMode": {
+    "description": "Description under the test mode switch."
+  },
+  "benchRunBlockedCharging": "Unplug the charger to start, or turn on test mode.",
+  "@benchRunBlockedCharging": {
+    "description": "Why Start is refused while charging."
+  },
+  "benchRunBlockedChargeUnknown": "The charging state could not be read. Check the phone, or turn on test mode.",
+  "@benchRunBlockedChargeUnknown": {
+    "description": "Why Start is refused when the platform does not report whether a charger is connected."
+  },
+  "benchRunValueJobProgress": "Job {index} of {total}",
+  "@benchRunValueJobProgress": {
+    "description": "Which job is running.",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "benchRunValueItemProgress": "Item {index} of {total}",
+  "@benchRunValueItemProgress": {
+    "description": "Which item of the current job is running.",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "14"
+      },
+      "total": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "benchRunValuePhase": "{phase, select, idle{Idle} baseline{Idle baseline} loading{Loading model} warmup{Warm-up} running{Running} cooling{Cooling down} paused{Paused in background} finished{Finished} failed{Failed} cancelled{Stopped} other{Idle}}",
+  "@benchRunValuePhase": {
+    "description": "The run phase: idle, baseline, loading, warmup, running, cooling, paused, finished, failed or cancelled.",
+    "placeholders": {
+      "phase": {
+        "type": "String",
+        "example": "running"
+      }
+    }
+  },
+  "benchRunLabelPhase": "Phase",
+  "@benchRunLabelPhase": {
+    "description": "Run card row label: what the run is doing now."
+  },
+  "benchRunLabelProgress": "Overall progress",
+  "@benchRunLabelProgress": {
+    "description": "Spoken label of the overall progress bar."
+  },
+  "benchRunValueCooldown": "Cooling down · {seconds} s",
+  "@benchRunValueCooldown": {
+    "description": "Cooling-down phase with the seconds left.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "95"
+      }
+    }
+  },
+  "benchRunLabelLastItem": "Last item",
+  "@benchRunLabelLastItem": {
+    "description": "Run card row label: the most recently finished item."
+  },
+  "benchRunValueLastItem": "{itemId} · {decodeTps} tok/s · {seconds} s",
+  "@benchRunValueLastItem": {
+    "description": "The last item: its id, decode speed in tokens per second, and wall time in seconds.",
+    "placeholders": {
+      "itemId": {
+        "type": "String",
+        "example": "gsm8k-0012"
+      },
+      "decodeTps": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "18.4"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "6.2"
+      }
+    }
+  },
+  "benchRunValueLastItemNoSpeed": "{itemId} · speed not reported · {seconds} s",
+  "@benchRunValueLastItemNoSpeed": {
+    "description": "The last item when the engine reported no decode speed: its id and wall time in seconds.",
+    "placeholders": {
+      "itemId": {
+        "type": "String",
+        "example": "gsm8k-0012"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        },
+        "example": "6.2"
+      }
+    }
+  },
+  "benchRunLabelElapsed": "Elapsed",
+  "@benchRunLabelElapsed": {
+    "description": "Run card row label: time since the run started."
+  },
+  "benchRunLabelEta": "Time left",
+  "@benchRunLabelEta": {
+    "description": "Run card row label: estimated time to finish."
+  },
+  "benchRunValueDuration": "{minutes} min {seconds} s",
+  "@benchRunValueDuration": {
+    "description": "A duration in whole minutes and seconds.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "12"
+      },
+      "seconds": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "benchRunValueEtaUnknown": "Estimating…",
+  "@benchRunValueEtaUnknown": {
+    "description": "Shown for time left before the first item of a benchmark finishes."
+  },
+  "benchRunRestartRequired": "Restart the app for the next job.",
+  "@benchRunRestartRequired": {
+    "description": "Shown when the engine cannot switch models in-process (DESIGN.md D9 fallback)."
+  },
+  "benchRunEmptyHeadline": "No run yet",
+  "@benchRunEmptyHeadline": {
+    "description": "Run card empty state headline before the first Start."
+  },
+  "benchRunEmptyBody": "Press Start to run every pending job in the plan.",
+  "@benchRunEmptyBody": {
+    "description": "Run card empty state body."
+  },
+  "benchRunCompletedHeadline": "Every job is done",
+  "@benchRunCompletedHeadline": {
+    "description": "Run card state when every job in the plan is done."
+  },
+  "benchResultsTitle": "Results",
+  "@benchResultsTitle": {
+    "description": "Title of the Results card."
+  },
+  "benchResultsValueRows": "{count, plural, =0{No rows} =1{1 row} other{{count} rows}}",
+  "@benchResultsValueRows": {
+    "description": "How many rows a results file holds.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "benchResultsLabelReceiver": "Receiver URL",
+  "@benchResultsLabelReceiver": {
+    "description": "Label of the receiver URL field."
+  },
+  "benchResultsHintReceiver": "http://192.168.0.80:8765/upload",
+  "@benchResultsHintReceiver": {
+    "description": "Placeholder in the receiver URL field: the shape of the Mac receiver address. Not translated: it is a URL."
+  },
+  "benchResultsReceiverMissing": "Enter the receiver URL, or build with --dart-define=RECEIVER_URL.",
+  "@benchResultsReceiverMissing": {
+    "description": "Why Upload all is refused when there is no receiver URL."
+  },
+  "benchResultsLabelFiles": "Run files",
+  "@benchResultsLabelFiles": {
+    "description": "Results card heading above the list of files."
+  },
+  "benchResultsActionUpload": "Upload all",
+  "@benchResultsActionUpload": {
+    "description": "Button that uploads every results file to the Mac receiver."
+  },
+  "benchResultsHintRunActive": "Upload is available when the run stops.",
+  "@benchResultsHintRunActive": {
+    "description": "Why Upload all is disabled while a run is still writing its files."
+  },
+  "benchResultsValueUpload": "{status, select, idle{Not uploaded} uploading{Uploading} uploaded{Uploaded} failed{Upload failed} other{Not uploaded}}",
+  "@benchResultsValueUpload": {
+    "description": "Per-file upload status: idle, uploading, uploaded or failed.",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "uploaded"
+      }
+    }
+  },
+  "benchResultsLabelPull": "Or pull from the Mac",
+  "@benchResultsLabelPull": {
+    "description": "Label above the copyable pull command."
+  },
+  "benchResultsPullUnavailable": "The pull command appears once the platform of the phone is read.",
+  "@benchResultsPullUnavailable": {
+    "description": "Shown instead of the pull command while the device's platform (android or ios) is not known."
+  },
+  "benchResultsActionCopy": "Copy",
+  "@benchResultsActionCopy": {
+    "description": "Button that copies the pull command."
+  },
+  "benchResultsCopied": "Copied",
+  "@benchResultsCopied": {
+    "description": "Confirmation after the pull command is copied."
+  },
+  "benchResultsEmptyHeadline": "No results yet",
+  "@benchResultsEmptyHeadline": {
+    "description": "Results card empty state headline."
+  },
+  "benchResultsEmptyBody": "Run files appear here after the first item finishes.",
+  "@benchResultsEmptyBody": {
+    "description": "Results card empty state body."
+  },
+  "commonActionRetry": "Try again",
+  "@commonActionRetry": {
+    "description": "Retry button on any error state."
+  },
+  "commonLoading": "Loading",
+  "@commonLoading": {
+    "description": "Spoken label for a region that is loading."
+  },
+  "commonFailureBody": "{kind, select, engine{The engine stopped with an error. Check the model file and try again.} io{A file could not be read or written. Check the files pushed to the phone.} format{A file is not in the expected format. Export it again from the Mac.} http{The receiver did not accept the upload. Check that receive.py is running and the URL is right.} device{The device refused a reading or a setting.} cancelled{Stopped.} other{Something unexpected happened.}}",
+  "@commonFailureBody": {
+    "description": "Error body chosen by FailureKind: engine, io, format, http, device, cancelled, unknown.",
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "engine"
+      }
+    }
+  },
+  "commonFailureReference": "Reference: {reference}",
+  "@commonFailureReference": {
+    "description": "The code-side address of a failure, shown small under the error.",
+    "placeholders": {
+      "reference": {
+        "type": "String",
+        "example": "ModelPlan.jobs[2].file"
+      }
+    }
+  }
+}

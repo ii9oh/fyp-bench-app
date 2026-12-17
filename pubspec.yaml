@@ -1,0 +1,71 @@
+name: fyp_bench
+description: >-
+  On-device benchmark runner for quantized small language models (MSc FYP,
+  TP140148). One screen; runs GGUF models through llama.cpp in-process and
+  logs one JSONL row per request for the Mac to score (docs/DESIGN.md §1).
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  # `fyp_engine` is a C library linked into the app (DESIGN.md D7). dart:ffi
+  # gives the pointers; this package gives `Utf8`, `calloc` and `malloc` for
+  # the strings that cross the boundary, which dart:ffi alone does not have.
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+  # The locale decides direction: GlobalWidgetsLocalizations is what turns
+  # `ar` into TextDirection.rtl (ADR 0003 keeps the `ar` discipline).
+  flutter_localizations:
+    sdk: flutter
+  # DESIGN.md D10 and ADR 0001: Riverpod 3 `Notifier` with hand-written state,
+  # the current API rather than the `legacy` library. No codegen.
+  flutter_riverpod: ^3.4.3
+  # Plural and number formatting for the generated localisations; gen-l10n
+  # emits `package:intl` calls and pins the version the SDK expects.
+  intl: ^0.20.2
+  # `@immutable` for the plain-Dart core types (ModelAsync, ResultOf,
+  # ModelFailure) and the feature models, which import no Flutter so they can
+  # be used from the engine isolate. The SDK already pins it; declaring it is
+  # what `depend_on_referenced_packages` asks for.
+  meta: ^1.16.0
+  # The inputs and results live in the app's own sandbox (DESIGN.md §6.1):
+  # Android's external files dir (reachable by `adb pull`), iOS Documents
+  # (reachable by `xcrun devicectl ... copy from`). Only the platform knows
+  # where those are.
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # The template's version, kept: DESIGN.md §9 says "the version in pubspec".
+  # Strict modes and the house errors sit on top in analysis_options.yaml.
+  very_good_analysis: ^10.3.0
+
+# Notably absent, and not by oversight:
+#
+# * `bloc`, `flutter_bloc`, `bloc_test`, `bloc_lint`, `bloc_tools`, which the
+#   Very Good CLI template brought and ADR 0001 rules out: Riverpod was chosen,
+#   and two state libraries in one app is a decision made twice.
+# * `freezed`, `json_serializable`, `build_runner`, `riverpod_generator`: models,
+#   state and results are hand-written (DESIGN.md D10). `flutter gen-l10n` is SDK
+#   localisation plumbing, not model codegen, and stays.
+# * `go_router`: there is one screen and no navigation (DESIGN.md §1 non-goals).
+# * `http` / `dio`: the one upload uses `dart:io` HttpClient (DESIGN.md D13).
+# * `share_plus`: results leave by HTTP upload or by pull, never a share sheet
+#   (D13).
+# * `wakelock_plus`, `battery_plus`, `device_info_plus`: every device reading
+#   and the keep-awake flag come through one MethodChannel written in Kotlin
+#   and Swift (D12), so what is measured is what the platform reports, with no
+#   plugin normalising it on the way.
+# * `mocktail`: tests use hand-written `Fake`s (docs/research/03-real-code.md
+#   §11); add it only when a test has to mock an SDK client.
+# * fonts and `google_fonts`: the platform's system font, so nothing is fetched
+#   at runtime and nothing is bundled for a research tool.
+
+flutter:
+  generate: true
+  uses-material-design: true

@@ -1,0 +1,38 @@
+# Lint rules for FYP Bench — docs/DESIGN.md §9, copied in shape from
+# Nuvai-CRM-App's root analysis_options.yaml (the house style, ADR 0001).
+#
+# The house rules the analyzer cannot see (raw colours, physical layout,
+# raw durations, the `library;` header) are greps in test/house_rules_test.dart,
+# which `flutter test` and tool/dod.sh run.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Not warnings: the three findings the Nuvai app-dna audit says must never
+    # recur, plus the one that lets `dynamic` in.
+    avoid_print: error
+    always_use_package_imports: error
+    prefer_const_constructors: error
+    always_declare_return_types: error
+  exclude:
+    # Written by `flutter gen-l10n` (l10n.yaml `output-dir`); not read by a
+    # human and cannot satisfy public_member_api_docs.
+    - lib/core/l10n/gen/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+
+linter:
+  rules:
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    sort_constructors_first: true
+    unawaited_futures: true
+    # No bare `catch (e) {}`: every catch names what it expects.
+    avoid_catches_without_on_clauses: true
+    avoid_catching_errors: true
+    public_member_api_docs: true

@@ -1,0 +1,5 @@
+cancel: status=499 wall_ms=2017 body={"error":{"code":499,"message":"request cancelled","type":"cancelled"}}
+after cancel: status=200 finish=stop prompt_n=42 predicted_n=3 prompt_ms=88.5 predicted_ms=38.2 text="Yes."
+early cancel: status=499 wall_ms=0.0 body={"error":{"code":499,"message":"request cancelled","type":"cancelled"}}
+after early cancel: status=200 finish=stop prompt_n=42 predicted_n=3 prompt_ms=92.8 predicted_ms=40.7 text="Yes."
+cancel: PASS
